@@ -52,20 +52,25 @@ Neither dataset is redistributed here.
 
 ---
 
-## Ships (Sentinel-1 + AIS), in progress
+## Ships (Sentinel-1 + AIS): paper 2
 
-Ship type from free Sentinel-1 10 m GRD imagery, labelled by matching AIS tracks across several US regions. Key questions:
-- Does a CNN learn ship appearance, or location and size?
-- Does it transfer across regions?
+*Classifying Dark Ships in Sentinel-1 Imagery: How Much Does the Image Add Beyond Length, and Does It Hold in New Waters?* (arXiv link to follow)
+
+Cargo vs. Tanker from free Sentinel-1 imagery (10 m), labelled by matching AIS tracks in ten US regions and Danish waters. Splits are by vessel, and whole regions are held out (New York and Chesapeake were tested once, at the end). Length baselines run beside the CNN, and there is a short 1 m Umbra/Capella section.
 
 | Step | Scripts |
 |---|---|
-| AIS and scene download | `scripts/build_ais_new_regions.py`, `scripts/download_new_regions.py` |
-| AIS-matched chipping | `scripts/chip_ships_regions.py`, `scripts/chip_ships_gulf.py` |
+| AIS and scene download | `scripts/build_ais_new_regions.py`, `scripts/download_new_regions.py`, `scripts/download_s1_denmark.py`, `scripts/download_ais_denmark.py` |
+| AIS-matched chipping | `scripts/chip_ships_regions.py`, `scripts/chip_ships_gulf.py`, `scripts/chip_ships_slc_gulf.py`, `scripts/chip_s1_denmark.py` |
 | Labels (AIS + Global Fishing Watch) | `scripts/lookup_gfw_vessel_types.py`, `scripts/resolve_vessel_labels_v2.py` |
-| Training and cross-region tests | `scripts/train_ship_classify.py`, `scripts/train_cross_region.py` |
+| Chip caches | `scripts/build_clip_dataset.py`, `scripts/build_clip_cache.py`, `scripts/build_denmark_cache.py` |
+| Harbour / open-water flags | `scripts/harbour_label.py`, `scripts/count_bright_spots.py` |
+| Open-water tests (Tables 2-3) | `scripts/eval_open_water.py`, `scripts/eval_open_water_combined.py`, `scripts/eval_open_water_length_sens.py`, `scripts/eval_open_water_nych.py` (one-time test) |
+| Chesapeake diagnosis, figures | `scripts/nych_montage.py`, `scripts/paper2_sample_figures.py` |
+| Umbra / Capella (1 m) | `scripts/chip_umbra_ships.py`, `scripts/chip_capella_ships.py`, `scripts/build_umbra_ladder_metric.py`, `scripts/eval_umbra_metric.py` |
+| LaTeX build | `scripts/build_paper2_tex.py` |
 
-High-resolution Umbra chipping (`scripts/chip_umbra_ships.py`) supports a later resolution study.
+Note: 152 Gulf of Mexico scenes are IW SLC rather than GRD (`chip_ships_slc_gulf.py`); see Section 3.1 of the paper. Other scripts in `scripts/` are earlier experiments (CLIP, cutouts, masks, detection) kept for the record.
 
 ---
 
