@@ -54,7 +54,7 @@ Neither dataset is redistributed here.
 
 ## Ships (Sentinel-1 + AIS): paper 2
 
-*Classifying Dark Ships in Sentinel-1 Imagery: How Much Does the Image Add Beyond Length, and Does It Hold in New Waters?* (arXiv link to follow)
+*Classifying Dark Ships in Sentinel-1 Imagery: How Much Does the Image Add Beyond Length, and Does It Hold in New Waters?* M. Shaya, [arXiv:2612.35309](https://arxiv.org/abs/2612.35309), 2026. Dataset: [mshaya/sentinel1-dark-ship-typing](https://huggingface.co/datasets/mshaya/sentinel1-dark-ship-typing).
 
 Cargo vs. Tanker from free Sentinel-1 imagery (10 m), labelled by matching AIS tracks in ten US regions and Danish waters. Splits are by vessel, and whole regions are held out (New York and Chesapeake were tested once, at the end). Length baselines run beside the CNN, and there is a short 1 m Umbra/Capella section.
 
